@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tính Lương - Hệ Thống Quản Lý</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-university logo-icon"></i>
+                    <h1>Tính Lương</h1>
+                </div>
+                <div class="header-controls">
+                    <div class="edit-mode-toggle">
+                        <span class="toggle-label">Chế độ chỉnh sửa</span>
+                        <label class="switch">
+        <input type="checkbox" id="editModeToggle" onchange="toggleEditMode()">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+
+
+                                <!-- Date Range Section -->
+                <section class="info-section date-section">
+                    <div class="section-header">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>Khoảng Thời Gian Tính Lương</h2>
+                    </div>
+                    <div class="date-grid">
+    <div class="form-group">
+                            <label for="startDate">
+                                <i class="fas fa-play"></i>
+                                Ngày bắt đầu
+                            </label>
+        <input type="date" id="startDate">
+    </div>
+    <div class="form-group">
+                            <label for="endDate">
+                                <i class="fas fa-stop"></i>
+                                Ngày kết thúc
+                            </label>
+        <input type="date" id="endDate">
+    </div>
+                    </div>
+                </section>
+
+                <!-- Work Schedule Section -->
+                <section class="info-section schedule-section">
+                    <div class="section-header">
+                        <i class="fas fa-calendar-check"></i>
+                        <h2>Quản Lý Lịch Làm Việc</h2>
+                    </div>
+
+                    <div class="schedule-tabs">
+                        <button class="tab-button active" onclick="switchTab('halfDay')">
+                            <i class="fas fa-sun"></i>
+                            Nửa buổi
+                        </button>
+                        <button class="tab-button" onclick="switchTab('offDay')">
+                            <i class="fas fa-bed"></i>
+                            Nghỉ có phép
+                        </button>
+                        <button class="tab-button" onclick="switchTab('noPermission')">
+                            <i class="fas fa-ban"></i>
+                            Nghỉ không phép
+                        </button>
+                        <button class="tab-button" onclick="switchTab('companyOff')">
+                            <i class="fas fa-building"></i>
+                            Công ty cho nghỉ
+                        </button>
+                        <button class="tab-button" onclick="switchTab('sundayOff')">
+                            <i class="fas fa-church"></i>
+                            Chủ Nhật nghỉ
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="halfDayTab">
+        <div id="halfDayContainer"></div>
+                        <button class="btn-add" onclick="addHalfDay()">
+                            <i class="fas fa-plus"></i>
+                            Thêm ngày nửa buổi
+                        </button>
+    </div>
+
+                                        <div class="tab-content" id="offDayTab">
+        <div id="offDayContainer"></div>
+                        <button class="btn-add" onclick="addOffDay()">
+                            <i class="fas fa-plus"></i>
+                            Thêm ngày nghỉ có phép
+                        </button>
+                    </div>
+
+                    <div class="tab-content" id="noPermissionTab">
+        <div id="noPermissionContainer"></div>
+                        <button class="btn-add" onclick="addNoPermissionDay()">
+                            <i class="fas fa-plus"></i>
+                            Thêm ngày nghỉ không phép
+                        </button>
+                    </div>
+
+                    <div class="tab-content" id="companyOffTab">
+        <div id="companyOffContainer"></div>
+                        <button class="btn-add" onclick="addCompanyOffDay()">
+                            <i class="fas fa-plus"></i>
+                            Thêm ngày công ty cho nghỉ
+                        </button>
+                    </div>
+
+                    <div class="tab-content" id="sundayOffTab">
+        <div id="sundayOffContainer"></div>
+                        <button class="btn-add" onclick="addSundayOff()">
+                            <i class="fas fa-plus"></i>
+                            Thêm Chủ Nhật nghỉ
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Overtime Section -->
+                <section class="info-section overtime-section">
+                    <div class="section-header">
+                        <i class="fas fa-clock"></i>
+                        <h2>Quản Lý Tăng Ca & Cơm</h2>
+                    </div>
+                    <div class="overtime-summary">
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="summary-content">
+                                <label>Tăng ca tự động</label>
+        <input type="number" id="overtimeHoursAuto" value="0" readonly>
+                                <span class="unit">giờ</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="summary-content">
+                                <label>Tổng tăng ca</label>
+                                <input type="number" id="totalOvertimeHours" value="0" readonly>
+                                <span class="unit">giờ</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="summary-content">
+                                <label>Phần cơm tối</label>
+                                <input type="number" id="overtimeMeals" value="0" readonly>
+                                <span class="unit">phần</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overtime-details">
+                        <h3>Chọn ngày tăng ca thêm 2 giờ:</h3>
+                        <p><em>Mỗi ngày có tăng ca = +1 phần cơm tối</em></p>
+                        <div class="multi-date-selector" id="extraOvertimeDatesContainer"></div>
+                    </div>
+                </section>
+
+                <!-- Bonus & Allowance Section -->
+                <section class="info-section bonus-section">
+                    <div class="section-header">
+                        <i class="fas fa-gift"></i>
+                        <h2>Thưởng & Phụ Cấp Bổ Sung</h2>
+                    </div>
+
+                    <div class="bonus-tabs">
+                        <button class="tab-button active" onclick="switchBonusTab('bonus')">
+                            <i class="fas fa-star"></i>
+                            Thưởng bổ sung
+                        </button>
+                        <button class="tab-button" onclick="switchBonusTab('allowance')">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            Phụ cấp bổ sung
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="bonusTab">
+        <div id="bonusContainer"></div>
+                        <button class="btn-add" onclick="addBonus()">
+                            <i class="fas fa-plus"></i>
+                            Thêm thưởng bổ sung
+                        </button>
+                    </div>
+
+                    <div class="tab-content" id="allowanceTab">
+        <div id="extraAllowanceContainer"></div>
+                        <button class="btn-add" onclick="addExtraAllowance()">
+                            <i class="fas fa-plus"></i>
+                            Thêm phụ cấp bổ sung
+                        </button>
+    </div>
+                </section>
+
+                <!-- Salary Configuration Section -->
+                <section id="editableSalaryComponents" class="info-section salary-config hidden-on-default">
+                    <div class="section-header">
+                        <i class="fas fa-cogs"></i>
+                        <h2>Cấu Hình Lương & Thưởng</h2>
+                        <div class="config-controls">
+                            <button class="btn-save-config" onclick="saveSalaryConfig()" title="Lưu cấu hình lương">
+                                <i class="fas fa-save"></i>
+                                Lưu Cấu Hình
+                            </button>
+                        </div>
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-card">
+                            <h3>Lương Cơ Bản</h3>
+                            <div class="config-item">
+                                <label>Lương giờ ngày thường</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableRegularRate" value="24000">
+                                    <span class="unit">VND/giờ</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Lương giờ tăng ca</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableOtRate" value="36000">
+                                    <span class="unit">VND/giờ</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Lương giờ Chủ Nhật</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableSundayRate" value="48000">
+                                    <span class="unit">VND/giờ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-card">
+                            <h3>Phụ Cấp & Cơm</h3>
+                            <div class="config-item">
+                                <label>Phụ cấp cố định</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableAllowance" value="200000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Tiền cơm mỗi phần</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableMealCost" value="25000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Ngày làm việc cơ bản</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableBaseWorkDays" value="26">
+                                    <span class="unit">ngày</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-card">
+                            <h3>Thưởng Chuyên Cần</h3>
+                            <div class="config-item">
+                                <label>Tiền chuyên cần cơ bản</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableBaseAttendanceBonus" value="1000000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Phạt 1 ngày nghỉ có phép</label>
+                                <div class="input-group">
+                                    <input type="number" id="editablePenalty1Day" value="200000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Phạt 2 ngày nghỉ có phép</label>
+                                <div class="input-group">
+                                    <input type="number" id="editablePenalty2Days" value="300000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Phạt 3+ ngày nghỉ có phép</label>
+                                <div class="input-group">
+                                    <input type="number" id="editablePenalty3Days" value="500000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>Phạt thêm theo tỷ lệ ngày</label>
+                                <div class="input-group">
+                                    <input type="number" id="editablePenaltyRatio" value="1">
+                                    <span class="unit">hệ số</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-card">
+                            <h3>Thưởng Chủ Nhật</h3>
+                            <div class="config-item">
+                                <label>1 Chủ Nhật</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableSundayBonus1" value="100000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>2 Chủ Nhật</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableSundayBonus2" value="300000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>3 Chủ Nhật</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableSundayBonus3" value="500000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label>4 Chủ Nhật</label>
+                                <div class="input-group">
+                                    <input type="number" id="editableSundayBonus4" value="700000">
+                                    <span class="unit">VND</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calendar Section -->
+                <section class="info-section calendar-section">
+                    <div class="section-header">
+                        <i class="fas fa-calendar-week"></i>
+                        <h2>Lịch Làm Việc Chi Tiết</h2>
+                        <div class="calendar-controls">
+                            <button class="btn-save-calendar" onclick="saveCalendarImage()" title="Lưu ảnh lịch làm việc">
+                                <i class="fas fa-download"></i>
+                                Lưu Ảnh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="calendar-container" id="calendarContainer">
+        <div class="calendar-header">
+                            <button class="calendar-nav-btn" onclick="prevMonth()">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+            <span id="calendarMonthYear"></span>
+                            <button class="calendar-nav-btn" onclick="nextMonth()">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+        </div>
+        <div id="calendarMonths"></div>
+        <div class="legend">
+                            <div class="legend-item"><div class="legend-color work"></div> Ngày làm việc</div>
+                            <div class="legend-item"><div class="legend-color half-day"></div> Nửa buổi</div>
+                            <div class="legend-item"><div class="legend-color off"></div> Nghỉ có phép</div>
+                            <div class="legend-item"><div class="legend-color no-permission"></div> Nghỉ không phép</div>
+                            <div class="legend-item"><div class="legend-color company-off"></div> Công ty cho nghỉ</div>
+                            <div class="legend-item"><div class="legend-color sunday"></div> Chủ Nhật làm</div>
+                            <div class="legend-item"><div class="legend-color sunday-off"></div> Chủ Nhật nghỉ</div>
+                            <div class="legend-item"><div class="legend-color holiday"></div> Ngày Lễ</div>
+                            <div class="legend-item"><div class="legend-color overtime"></div> Tăng ca</div>
+        </div>
+    </div>
+                </section>
+
+                <!-- Calculate Button -->
+                <div class="calculate-section">
+                    <button class="btn-calculate" onclick="tinhLuong()">
+                        <i class="fas fa-calculator"></i>
+                        Tính Lương & Thưởng
+                    </button>
+                </div>
+
+                <!-- Results Section -->
+                <div class="result" id="result" style="display:none;"></div>
+            </div>
+        </main>
+            </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
